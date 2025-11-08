@@ -26,6 +26,7 @@ import {
   Terminal,
   LoaderCircle,
 } from 'lucide-react';
+import VisualRuleBuilder from './visual-rule-builder';
 
 type SimulationResult = 'granted' | 'denied' | null;
 
@@ -48,8 +49,9 @@ export default function RuleSimulator() {
     <Card>
       <CardHeader className="p-0">
         <Tabs defaultValue="simulator" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 rounded-none rounded-t-lg">
+          <TabsList className="grid w-full grid-cols-3 rounded-none rounded-t-lg">
             <TabsTrigger value="simulator">Simulator</TabsTrigger>
+            <TabsTrigger value="visual-builder">Visual Builder</TabsTrigger>
             <TabsTrigger value="errors">Errors</TabsTrigger>
           </TabsList>
           <TabsContent value="simulator" className="p-6 border-t">
@@ -113,6 +115,9 @@ export default function RuleSimulator() {
                 </AlertDescription>
               </Alert>
             )}
+          </TabsContent>
+          <TabsContent value="visual-builder" className="p-6 border-t">
+            <VisualRuleBuilder />
           </TabsContent>
           <TabsContent value="errors" className="p-6 border-t">
             <CardTitle className="font-headline mb-4">
