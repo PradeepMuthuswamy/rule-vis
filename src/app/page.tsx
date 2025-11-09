@@ -8,6 +8,12 @@ import AppHeader from '@/components/app-header';
 import RuleEditor from '@/components/rule-editor';
 import GraphVisualizer from '@/components/graph-visualizer';
 import RuleSimulator from '@/components/rule-simulator';
+import { Sidebar, SidebarContent, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import VisualRuleBuilder from '@/components/visual-rule-builder';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Flame } from 'lucide-react';
+
 
 export default function Home() {
   const [result, setResult] = useState<SimplifyComplexRulesOutput | null>(null);
@@ -44,17 +50,46 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <AppHeader />
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 p-4 md:p-6 items-start">
-        <div className="flex flex-col gap-6">
-          <RuleEditor onVisualize={handleVisualize} isLoading={isLoading} />
-          <RuleSimulator />
-        </div>
-        <div className="h-full lg:sticky lg:top-[73px]">
-          <GraphVisualizer data={result} isLoading={isLoading} />
-        </div>
-      </main>
-    </div>
+    <>
+      <Sidebar>
+        <SidebarContent>
+            <div className="flex flex-col h-full">
+              <div className="p-4">
+                <div className="flex items-center gap-3">
+                    <Flame className="w-7 h-7 text-primary" />
+                    <h1 className="text-2xl font-headline font-bold text-foreground tracking-tighter">
+                    RuleVis
+                    </h1>
+                </div>
+              </div>
+
+                <RuleEditor onVisualize={handleVisualize} isLoading={isLoading} />
+                <ScrollArea className='flex-1'>
+                    <Tabs defaultValue="simulator" className="w-full p-4">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="simulator">Simulator</TabsTrigger>
+                            <TabsTrigger value="visual-builder">Visual Builder</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="simulator">
+                           <RuleSimulator />
+                        </TabsContent>
+                        <TabsContent value="visual-builder">
+                            <VisualRuleBuilder />
+                        </TabsContent>
+                    </Tabs>
+                </ScrollArea>
+            </div>
+        </SidebarContent>
+
+      </Sidebar>
+      <SidebarInset>
+        <AppHeader>
+             <SidebarTrigger />
+        </AppHeader>
+        <main className="flex-1 p-4 md:p-6">
+            <GraphVisualizer data={result} isLoading={isLoading} />
+        </main>
+      </SidebarInset>
+    </>
   );
 }

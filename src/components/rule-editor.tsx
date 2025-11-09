@@ -1,13 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Play, LoaderCircle } from 'lucide-react';
@@ -37,25 +30,18 @@ export default function RuleEditor({ onVisualize, isLoading }: RuleEditorProps) 
   const [rules, setRules] = useState(placeholderRules);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Firestore Rules</CardTitle>
-        <CardDescription>
-          Paste your Firestore security rules below to generate a visualization.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div className='p-4 border-b'>
         <Textarea
           value={rules}
           onChange={(e) => setRules(e.target.value)}
           placeholder="service cloud.firestore { ... }"
-          className="font-code h-80 text-sm leading-6 bg-card-foreground/[.03]"
+          className="font-code h-60 text-sm leading-6 bg-card-foreground/[.03]"
           aria-label="Firestore Rules Input"
         />
         <Button
           onClick={() => onVisualize(rules)}
           disabled={isLoading}
-          className="w-full"
+          className="w-full mt-4"
         >
           {isLoading ? (
             <LoaderCircle className="animate-spin" />
@@ -64,7 +50,6 @@ export default function RuleEditor({ onVisualize, isLoading }: RuleEditorProps) 
           )}
           <span>{isLoading ? 'Generating...' : 'Visualize'}</span>
         </Button>
-      </CardContent>
-    </Card>
+    </div>
   );
 }

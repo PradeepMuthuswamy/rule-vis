@@ -1,14 +1,12 @@
-import { Flame, Github } from 'lucide-react';
+import { Github } from 'lucide-react';
 import { Button } from './ui/button';
+import { ReactNode } from 'react';
 
-export default function AppHeader() {
+export default function AppHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-border sticky top-0 bg-background/80 backdrop-blur-sm z-10">
       <div className="flex items-center gap-3">
-        <Flame className="w-7 h-7 text-primary" />
-        <h1 className="text-2xl font-headline font-bold text-foreground tracking-tighter">
-          RuleVis
-        </h1>
+        {children}
       </div>
       <Button variant="ghost" size="icon" asChild>
         <a

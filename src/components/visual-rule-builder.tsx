@@ -1,6 +1,5 @@
 'use client';
 
-import { CardTitle } from '@/components/ui/card';
 import { Button } from './ui/button';
 import { GripVertical } from 'lucide-react';
 
@@ -30,12 +29,11 @@ export default function VisualRuleBuilder() {
   };
 
   return (
-    <div>
-      <CardTitle className="font-headline mb-4">Visual Rule Builder</CardTitle>
+    <div className='mt-4'>
       <p className="text-sm text-muted-foreground mb-4">
         Drag and drop components to build your security rules.
       </p>
-      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-muted-foreground px-2">
             Elements
